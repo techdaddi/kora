@@ -1,0 +1,52 @@
+*{box-sizing:border-box}
+:root{background:#090a0c;color:#f6f5ef;font:500 16px 'Space Grotesk',sans-serif;--acid:#cbff31;--display:'Barlow Condensed',Impact,sans-serif}
+body{margin:auto;max-width:1640px;min-height:100svh;padding:0 5vw;display:flex;flex-direction:column}
+header,footer,header b,#invite:not([hidden]),.cards,.card small{display:flex;align-items:center;justify-content:space-between}
+header,footer,label,small,.tag{font-size:12px;letter-spacing:1.6px}
+header{height:78px;border-bottom:1px solid #393939}
+header b{font:800 31px var(--display);gap:9px}
+header img{width:32px}
+header span,footer,p{color:#abaeb5}
+#network:before,label:before{content:'';display:inline-block;background:currentColor;width:8px;height:8px;margin-right:9px;border-radius:50%}
+.on,label,a{color:var(--acid)}
+main{display:grid;grid-template-columns:58% 39%;gap:3%;flex:1;align-items:center}
+.art{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1/1;max-height:79svh;width:100%;overflow:hidden}
+.sun{position:absolute;inset:12% 5% 4%;background:radial-gradient(#070807 1px,transparent 1.4px) 0 0/6px 6px,linear-gradient(#cbff31,#576d19);clip-path:polygon(19% 0,100% 0,81% 100%,0 100%);transform:rotate(-6deg);mask-image:linear-gradient(black 50%,transparent)}
+h1,h2,.card,.again{font:800 1em/.9 var(--display);text-transform:uppercase;margin:0}
+h1{position:absolute;top:1%;font-size:min(21vw,32svh);letter-spacing:-.035em;transform:skew(-9deg) scaleX(1.12)}
+.art img{position:absolute;height:83%;bottom:0;filter:drop-shadow(0 5px 16px #000a);mask-image:linear-gradient(black 78%,transparent);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-1.5%)}}
+.tag{position:absolute;bottom:6%;background:var(--acid);color:black;padding:7px 18px;transform:rotate(-4deg);font-weight:bold}
+.play{padding:28px 0}
+#invite:not([hidden]){justify-content:flex-start;gap:7%;padding-bottom:32px;border-bottom:1px solid #393939;margin-bottom:30px}
+canvas{width:43%!important;height:auto!important;border-radius:6px}
+h2{font-size:clamp(42px,4.7vw,84px);margin:12px 0 18px;letter-spacing:-.015em}
+#invite h2{font-size:clamp(32px,3.8vw,68px)}
+button,a{color:inherit;cursor:pointer;background:none;border:none;font:inherit;padding:0;text-decoration:none;touch-action:manipulation}
+button:disabled{cursor:default}
+#copy{font-size:14px;border-bottom:1px solid;padding-bottom:3px}
+p{max-width:390px;line-height:1.5;margin:16px 0 0}
+footer{border-top:1px solid #393939;height:56px;font-size:10px}
+a:hover,#copy:hover,.win h2{color:var(--acid)}
+.cards{gap:14px}
+.card{flex:1;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--ink) 25%,black),#09090b 75%);color:var(--ink);border:2px solid;border-radius:13px;box-shadow:inset 0 0 0 5px #101012,inset 0 0 0 6px currentColor;aspect-ratio:.74;display:grid;place-items:center;padding:14px;font-size:clamp(21px,6vw,35px);animation:deal .38s ease-out}
+@keyframes deal{from{opacity:.4;transform:perspective(500px) rotateY(65deg)}}
+.card small{width:100%;font-family:'Space Grotesk'}
+.c1{--ink:#cdff39}.c2{--ink:#47eaff}.c3{--ink:#ff60c3}
+.card svg{width:72%;fill:none;stroke:currentColor;stroke-width:9;filter:drop-shadow(0 0 9px currentColor)}
+.card.chosen,.card:enabled:hover{box-shadow:0 0 24px color-mix(in srgb,var(--ink) 30%,transparent);transform:translateY(-4px)}
+.cards:has(.chosen) .card:not(.chosen){opacity:.35}
+.host .card{aspect-ratio:1.4;font-size:22px}.host svg{width:34%}
+.again{width:100%;background:var(--acid);color:#080908;padding:16px;font-size:23px;margin-top:16px;border-radius:6px}
+.mobile{max-width:540px;padding:0 18px}
+.mobile main{display:flex;flex-direction:column;gap:0;justify-content:center}
+.mobile header{height:54px}.mobile header span{display:none}
+.mobile .art{height:clamp(150px,33svh,350px);width:100%}
+.mobile h1{font-size:min(36vw,16svh)}.mobile .sun{inset:16% 12% 4%}
+.mobile .tag{display:none}
+.mobile .play{width:100%;padding:8px 0 20px;text-align:center}
+.mobile p{font-size:14px;margin:14px auto 0}
+.mobile h2{font-size:clamp(34px,5.8svh,56px)}
+.mobile footer{font-size:9px;height:42px;letter-spacing:1px}
+@media(max-width:849px){.host main{display:flex;flex-direction:column;gap:0}.host header span{display:none}.host .art{max-height:36svh}.host .play{max-width:420px}.host footer{letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
