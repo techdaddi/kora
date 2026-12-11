@@ -50,3 +50,72 @@ a:hover,#copy:hover,.win h2{color:var(--acid)}
 .mobile footer{font-size:9px;height:42px;letter-spacing:1px}
 @media(max-width:849px){.host main{display:flex;flex-direction:column;gap:0}.host header span{display:none}.host .art{max-height:36svh}.host .play{max-width:420px}.host footer{letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* Arena visual pass. The game state and its network handlers stay unchanged. */
+body {
+  --teal: #58f6df;
+  background: radial-gradient(ellipse at 27% 28%, #172723 0%, #0b1215 38%, transparent 66%),
+    radial-gradient(ellipse at 92% 83%, #102629 0%, transparent 44%), #090b0d;
+}
+header, footer { border-color: #8cf4d72d; }
+header b { letter-spacing: .1em; }
+.art {
+  border: 1px solid #8cf4d737;
+  border-radius: 22px;
+  background: repeating-linear-gradient(0deg,#91fbdd08 0 1px,transparent 1px 38px),
+    repeating-linear-gradient(90deg,#91fbdd08 0 1px,transparent 1px 38px), #080d11;
+}
+.art::before, .art::after { content: ''; pointer-events: none; position: absolute; }
+.art::before {
+  z-index: 2; inset: 3%; border: 1px solid #aaf8d438; border-radius: 14px;
+  background: repeating-linear-gradient(0deg, transparent 0 4px, #03060712 4px 5px);
+}
+.art::after {
+  z-index: 3; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse, #eaffbf55, transparent 65%);
+}
+.sun {
+  inset: 13% 7% 5%; transform: none; clip-path: none; mask-image: none; border-radius: 100%;
+  background: repeating-radial-gradient(ellipse, transparent 0 19px, #86f8ce45 20px 21px, transparent 22px 34px),
+    radial-gradient(ellipse, #92cc38 0%, #2b6441 37%, #0d222b 59%, transparent 71%);
+}
+h1 {
+  color: #bdfce0; opacity: .58; top: 5%; text-shadow: 0 0 36px #64ffbd3d;
+}
+.art img {
+  height: 90%; width: 95%; object-fit: contain; object-position: center bottom;
+  filter: drop-shadow(0 0 23px #a9fe5259) drop-shadow(0 15px 14px #000d);
+}
+.tag { z-index: 4; bottom: 4%; transform: none; border-radius: 4px; box-shadow: 0 0 24px #cbff3140; }
+.play { min-width: 0; }
+#invite:not([hidden]) {
+  border: 1px solid #9eeee14a; border-radius: 16px;
+  padding: clamp(12px,2.2vw,32px); background: linear-gradient(145deg,#193333b3,#0c1318);
+}
+#invite canvas { border: 5px solid #fff; max-width: 212px; object-fit: contain; }
+#game { position: relative; min-width: 0; }
+#game label { color: var(--teal); }
+.cards { align-items: stretch; }
+.card { transition: transform .18s, box-shadow .18s; }
+.card:focus-visible,.again:focus-visible,#copy:focus-visible,a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.card.chosen { outline: 2px solid currentColor; outline-offset: 3px; }
+#game:has(.card:disabled):not(:has(.chosen)) .card {
+  animation: arena-reveal .45s cubic-bezier(.2,.8,.25,1) both;
+}
+#game:has(.card:disabled):not(:has(.chosen)) .card + .card { animation-delay: 90ms; }
+body.win .art::after { animation: arena-impact .65s ease-out both; }
+body.win .art img { animation: arena-hit .36s ease-out both; }
+@keyframes arena-impact { 0%,100% { opacity: 0 } 38% { opacity: 1 } }
+@keyframes arena-hit {
+  0%,100% { transform: translateX(0) }
+  25% { transform: translateX(-1.8%) rotate(-1deg) }
+  48% { transform: translateX(1.2%) rotate(.5deg) }
+}
+@keyframes arena-reveal {
+  from { opacity: 0; transform: perspective(650px) rotateY(62deg) translateY(10px) scale(.94) }
+  to { opacity: 1; transform: none }
+}
+.mobile .art { height: clamp(150px,32svh,330px); margin-top: 9px; border-radius: 15px; }
+.mobile .play { padding-top: 12px; }
+@media (max-width: 400px) { header b{font-size:25px} .cards {gap:9px} .card {padding:10px} }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
